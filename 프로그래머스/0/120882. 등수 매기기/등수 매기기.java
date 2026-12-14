@@ -1,18 +1,15 @@
+import java.util.*;
 class Solution {
     public int[] solution(int[][] score) {
-        int[] answer = new int[score.length];
-        float[] mean = new float[score.length];
-        for(int i=0; i<score.length; i++) {
-            mean[i] = (float)(score[i][0] + score[i][1])/2;
-            System.out.println(mean[i]);
+        List<Integer> scoreList = new ArrayList<>();
+        for(int[] t : score){
+            scoreList.add(t[0] + t[1]);
         }
-        for(int i=0; i<mean.length; i++) {
-            answer[i] = score.length;
-            for(int j=0; j<mean.length; j++) {
-                if(i != j && mean[i] >= mean[j]) {
-                    answer[i]--;
-                }
-            }
+        scoreList.sort(Comparator.reverseOrder());
+
+        int[] answer = new int[score.length];
+        for(int i=0; i<score.length; i++){
+            answer[i] = scoreList.indexOf(score[i][0] + score[i][1])+1;
         }
         return answer;
     }
