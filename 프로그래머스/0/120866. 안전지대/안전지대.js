@@ -24,7 +24,6 @@ function solution(board) {
             }
         }
     }
-    console.log(danger);
     for(let i=0; i<danger.length; i++) {
         for(let j=0; j<danger[0].length; j++) {
             if(danger[i][j] === 0) {
